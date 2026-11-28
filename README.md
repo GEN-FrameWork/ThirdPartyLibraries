@@ -490,10 +490,10 @@ Comments
 GEN provides platform-specific scripts that automate the Android SDK and NDK installation described in the following sections. The scripts are located at:
 
 ```text
-Common/Scripts/Android/
+Common/Scripts/android_ndk-sdk/
 ├── AndroidPackages.cfg
-├── InstallAndroid.bat
-└── InstallAndroid.bash
+├── InstallAndroidNDK-SDK.bat
+└── InstallAndroidNDK-SDK.bash
 ```
 
 They download the pinned Android Command-line Tools and Android NDK packages, verify their checksums, install the SDK packages required by GEN, and validate the resulting environment. The installation destinations remain:
@@ -508,24 +508,24 @@ The scripts resolve these destinations from their own location, so they may be l
 On Windows, run:
 
 ```bat
-Common\Scripts\Android\InstallAndroid.bat
+Common\Scripts\android_ndk-sdk\InstallAndroidNDK-SDK.bat
 ```
 
 On Linux, run:
 
 ```bash
-chmod +x Common/Scripts/Android/InstallAndroid.bash
-Common/Scripts/Android/InstallAndroid.bash
+chmod +x Common/Scripts/android_ndk-sdk/InstallAndroidNDK-SDK.bash
+Common/Scripts/android_ndk-sdk/InstallAndroidNDK-SDK.bash
 ```
 
 Use `--check` to validate an existing installation without downloading anything:
 
 ```bat
-Common\Scripts\Android\InstallAndroid.bat --check
+Common\Scripts\android_ndk-sdk\InstallAndroidNDK-SDK.bat --check
 ```
 
 ```bash
-Common/Scripts/Android/InstallAndroid.bash --check
+Common/Scripts/android_ndk-sdk/InstallAndroidNDK-SDK.bash --check
 ```
 
 Both installers also support `--sdk-only`, `--ndk-only`, `--force`, and `--help`. The required versions, official download URLs, and checksums are shared through `AndroidPackages.cfg`.
