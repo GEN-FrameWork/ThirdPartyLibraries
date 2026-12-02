@@ -41,7 +41,7 @@ Next, you have a list of the libraries used with:
 1. [**Anti-Grain Geometry (AGG)**](#AGG)									                       **2.5** 
 1. [**ANGLE - Almost Native Graphics Layer Engine**](#ANGLE)                     **--**
 1. [**Duktape**](#duktape)                                                       **2.7.0**       
-1. [**FFmpeg**](#ffmpeg)                                                         **4.0**
+1. [**FFmpeg**](#ffmpeg)                                                         **6.1.1**
 1. [**freetype**](freetype)                                                      **2.12.1**
 1. [**OpenGL Extension Wrangler Library**](opengl-extension-wrangler-library)    **1.13.0**  
 1. [**InpOut 32/64**](inpout-32/64)                                              **1.5.0.1**  
@@ -111,11 +111,19 @@ Comments
 FFmpeg is the leading multimedia framework, able to decode, encode, transcode, mux, demux, stream, filter and play pretty much anything that humans and machines have created. It supports the most obscure ancient formats up to the cutting edge. 
 
 Directory        **ffmpeg**  
-Version          **4.0**  
-Web              **ffmpeg.org  www.ffmpeg.org/download.html#repositories**  
-Download URL     **ffmpeg.zeranoe.com/builds/** , **sourceforge.net/projects/avbuild/files/android/**  
-Comments
-It´s neccesary download the binary files. Used dinamic librarys to run GEN applications.      
+Version          **6.1.1** (sources) + platform dist  
+Web              **ffmpeg.org**  
+Download URL     **https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz**  
+                 Windows shared: **https://github.com/BtbN/FFmpeg-Builds/releases** (`win64-gpl-shared`)  
+Comments  
+GEN vendors the FFmpeg **sources** under `ffmpeg/src` and links platform artefacts from `ffmpeg/dist/<os>-x64`.
+
+- **Sources**: `ffmpeg/src` compiled as GEN_TPL (same pattern as ZLib/JPEG/PNG).
+- Platform `config.h` in `ffmpeg/cmake_config/windows` and `.../linux`.
+- Minimal codecs for MP4 (MPEG-4 encode, H.264/MPEG-4 decode). No MSYS2, no prebuilt libs.
+
+Enable with `option(GRP_VIDEO_FILE_MP4_FEATURE ... ON)` (pulls `THIRDPARTYLIBRARIES_FFMPEG_FEATURE`).  
+See `ThirdPartyLibraries/ffmpeg/README.md`.      
 
 
 
