@@ -921,6 +921,7 @@ void WinToast::clear() {
     for (auto& data : _buffer) {
         auto& notifyData = data.second;
         notify->Hide(notifyData.notification());
+        notifyData.markAsReadyForDeletion();
         notifyData.RemoveTokens();
     }
     _buffer.clear();
