@@ -127,6 +127,7 @@ namespace WinToastLib {
         void setSecondLine(_In_ std::wstring const& text);
         void setThirdLine(_In_ std::wstring const& text);
         void setTextField(_In_ std::wstring const& txt, _In_ TextField pos);
+        void setTextField(_In_ const wchar_t* txt, _In_ TextField pos);
         void setAttributionText(_In_ std::wstring const& attributionText);
         void setImagePath(_In_ std::wstring const& imgPath, _In_ CropHint cropHint = CropHint::Square);
         void setHeroImagePath(_In_ std::wstring const& imgPath, _In_ bool inlineImage = false);
@@ -233,7 +234,9 @@ namespace WinToastLib {
         std::wstring const& appName() const;
         std::wstring const& appUserModelId() const;
         void setAppUserModelId(_In_ std::wstring const& aumi);
+        void setAppUserModelId(_In_ const wchar_t* aumi);
         void setAppName(_In_ std::wstring const& appName);
+        void setAppName(_In_ const wchar_t* appName);
         void setShortcutPolicy(_In_ ShortcutPolicy policy);
 
     protected:

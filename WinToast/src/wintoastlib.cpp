@@ -472,9 +472,17 @@ void WinToast::setAppName(_In_ std::wstring const& appName) {
     _appName = appName;
 }
 
+void WinToast::setAppName(_In_ const wchar_t* appName) {
+    setAppName(std::wstring(appName ? appName : L""));
+}
+
 void WinToast::setAppUserModelId(_In_ std::wstring const& aumi) {
     _aumi = aumi;
     DEBUG_MSG(L"Default App User Model Id: " << _aumi.c_str());
+}
+
+void WinToast::setAppUserModelId(_In_ const wchar_t* aumi) {
+    setAppUserModelId(std::wstring(aumi ? aumi : L""));
 }
 
 void WinToast::setShortcutPolicy(_In_ ShortcutPolicy shortcutPolicy) {
@@ -1304,6 +1312,10 @@ void WinToastTemplate::setTextField(_In_ std::wstring const& txt, _In_ WinToastT
         return;
     }
     _textFields[position] = txt;
+}
+
+void WinToastTemplate::setTextField(_In_ const wchar_t* txt, _In_ WinToastTemplate::TextField pos) {
+    setTextField(std::wstring(txt ? txt : L""), pos);
 }
 
 void WinToastTemplate::setImagePath(_In_ std::wstring const& imgPath, _In_ CropHint cropHint) {
