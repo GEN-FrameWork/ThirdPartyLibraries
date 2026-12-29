@@ -64,6 +64,8 @@ Next, you have a list of the libraries used with:
 1. [**Android SDK**](#android-sdk)                                                **platform-tools 37.0.0; build-tools 34.0.0/35.0.0; Android 24/34/35**  
 1. [**GoogleTest**](#GoogleTest)                                                 **1.12.1** + **1.10.0** 
 1. [**esp-idf**](#ESP-IDF)                                                       **v5.1** 
+1. [**STM32CubeWB**](#STM32CubeWB)                                               **HAL/CMSIS WB** 
+1. [**FatFs**](#FatFs)                                                           **R0.15** 
           
 
 ## Details of third party libraries
@@ -539,3 +541,31 @@ Common/Scripts/android_ndk-sdk/InstallAndroidNDK-SDK.bash --check
 Both installers also support `--sdk-only`, `--ndk-only`, `--force`, and `--help`. The required versions, official download URLs, and checksums are shared through `AndroidPackages.cfg`.
 
 The automated installer is the recommended method for preparing the Android environment. The manual procedures below remain available for reference, troubleshooting, or environments where the scripts cannot be used.
+
+
+### **STM32CubeWB**
+
+STM32WB HAL, CMSIS device headers, startup and linker script used only by `TARGET=STM32`. The Arm GNU compiler itself is a host tool and is not stored here.
+
+Directory        **STM32CubeWB**  
+Version          **cmsis_device_wb / stm32wbxx_hal_driver / CMSIS Core**    
+Web              **github.com/STMicroelectronics**  
+Download URL     **github.com/STMicroelectronics/cmsis_device_wb**  
+                 **github.com/STMicroelectronics/stm32wbxx_hal_driver**  
+                 **github.com/ARM-software/CMSIS_5** (`CMSIS/Core/Include`)
+
+Expected layout:
+
+    ThirdPartyLibraries/STM32CubeWB/Drivers/STM32WBxx_HAL_Driver
+    ThirdPartyLibraries/STM32CubeWB/Drivers/CMSIS/Include
+    ThirdPartyLibraries/STM32CubeWB/Drivers/CMSIS/Device/ST/STM32WBxx
+
+
+### **FatFs**
+
+Generic FAT filesystem. The library is independent of any GEN platform: ChaN sources, shared `ffconf.h`, and a default `get_fattime()`. A platform that enables `THIRDPARTYLIBRARIES_FATFS_FEATURE` must provide its own `diskio` glue. STM32 currently enables the feature and keeps `diskio_stm32.c` in the NUCLEO-WB55 BSP. SD/SPI disk I/O is wired in a later phase.
+
+Directory        **FatFs**  
+Version          **R0.15**    
+Web              **elm-chan.org/fsw/ff**  
+Download URL     **elm-chan.org/fsw/ff/arc/ff15.zip**
