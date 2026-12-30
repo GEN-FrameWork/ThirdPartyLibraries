@@ -42,32 +42,6 @@ syntax: glob
 # STM32Cube download staging (extracted BSP lives in /STM32/STM32CubeWB/)
 /_stm32cube_dl/
 
-# STM32Cube HAL1 packages downloaded by INSTALL MICROCONTROLER.
-# STM32CubeF0 and STM32CubeWB stay outside this list.
-/STM32/STM32CubeC0/
-/STM32/STM32CubeF1/
-/STM32/STM32CubeF2/
-/STM32/STM32CubeF3/
-/STM32/STM32CubeF4/
-/STM32/STM32CubeF7/
-/STM32/STM32CubeG0/
-/STM32/STM32CubeG4/
-/STM32/STM32CubeH5/
-/STM32/STM32CubeH7/
-/STM32/STM32CubeH7RS/
-/STM32/STM32CubeL0/
-/STM32/STM32CubeL1/
-/STM32/STM32CubeL4/
-/STM32/STM32CubeL5/
-/STM32/STM32CubeN6/
-/STM32/STM32CubeU0/
-/STM32/STM32CubeU3/
-/STM32/STM32CubeU5/
-/STM32/STM32CubeWB0/
-/STM32/STM32CubeWBA/
-/STM32/STM32CubeWL/
-/STM32/STM32CubeWL3/
-
-# ESP-IDF ships prebuilt radio libraries (*.a) and sources matched by *.so* or *.d
-!/esp-idf/**
-/esp-idf/**/__pycache__/
+# Microcontroller libraries downloaded by the installer. They are not stored in GIT.
+/STM32/
+/esp-idf/

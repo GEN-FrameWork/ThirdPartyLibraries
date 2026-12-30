@@ -489,7 +489,7 @@ Directory        **esp-idf**
 Version          **v6.1.1**   
 Web              **docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/index.html**    
 Download URL     **github.com/espressif/esp-idf/releases/download/v6.1.1/esp-idf-v6.1.1.zip**    
-Comments         Complete release used only by `TARGET=ESP32`. The contents of every submodule declared in `.gitmodules` are stored in place, including the prebuilt radio libraries. Git metadata and the upstream `.gitignore` files are omitted, and `version.txt` records the pinned release. The `.gitignore` of this repository keeps every file under `esp-idf`. `INSTALL ESP32` (`Common/Scripts/MicroControler`) downloads this release zip when the folder is missing.
+Comments         Complete release used only by `TARGET=ESP32`. The contents of every submodule declared in `.gitmodules` are stored in place, including the prebuilt radio libraries. Git metadata and the upstream `.gitignore` files are omitted, and `version.txt` records the pinned release. `esp-idf` and `STM32` are not uploaded to GIT and are downloaded with the installer. `INSTALL ESP32` (`Common/Scripts/MicroControler`) downloads this release zip when the folder is missing.
 
 The cross compilers and the ESP-IDF Python environment are host tools and are not stored here. Install them with the GEN installer:
 
@@ -575,7 +575,7 @@ Download URL     **github.com/STMicroelectronics/STM32Cube\<series\>**
                  **github.com/STMicroelectronics/STM32CubeF0**  
                  **github.com/ARM-software/CMSIS_5** (`CMSIS/Core/Include`)
 
-`STM32CubeWB` is used by NUCLEO-WB55. `STM32CubeF0` is used by STM32F072B-DISCO. `INSTALL GEN` installs `ESP32`, `STM32_F0`, `STM32_F4` and `STM32_WB` by default. The other HAL1 packages are downloaded into the same `STM32` directory by `INSTALL STM32` or by one series selector such as `INSTALL STM32_G0` (`Common/Scripts/MicroControler`). A series without a GEN board compiles that package's HAL and CMSIS. HAL2 packages (`STM32CubeC5`, `STM32CubeG5`, `STM32CubeH7P`) are not part of this set.
+The project CMakeLists chooses the micro. `STM32CubeWB` is used when that project selects `STM32_WB55_FEATURE`. `STM32CubeF0` is used when it selects `STM32_F072_FEATURE`. `INSTALL GEN` installs `ESP32`, `STM32_F0`, `STM32_F4` and `STM32_WB` by default. The other HAL1 packages are downloaded into the same `STM32` directory by `INSTALL STM32` or by one series selector such as `INSTALL STM32_G0` (`Common/Scripts/MicroControler`). A series without a GEN board compiles that package's HAL and CMSIS. HAL2 packages (`STM32CubeC5`, `STM32CubeG5`, `STM32CubeH7P`) are not part of this set.
 
 HAL1 packages:
 
