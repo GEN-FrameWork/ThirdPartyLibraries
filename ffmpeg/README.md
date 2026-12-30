@@ -30,5 +30,4 @@ Minimal feature set for `GRPVIDEOFILEMP4`:
 
 ## CMake
 
-`GEN_Main_FFmpeg.cmake` selects `cmake_config/<os>` includes.  
-`GEN_Main_Sources_ThirdPartyLibraries.cmake` lists the FFmpeg `GEN_TPL_SOURCES` inline when `THIRDPARTYLIBRARIES_FFMPEG_FEATURE` is ON.
+`GEN_Main_Sources_ThirdPartyLibraries.cmake` selects `cmake_config/<os>` includes and lists the FFmpeg `GEN_TPL_SOURCES` inline when `THIRDPARTYLIBRARIES_FFMPEG_FEATURE` is ON.

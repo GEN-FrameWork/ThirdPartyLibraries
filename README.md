@@ -63,8 +63,8 @@ Next, you have a list of the libraries used with:
 1. [**Android NDK**](#android-ndk)                                                **r27d (Pkg.Revision 27.3.13750724)**  
 1. [**Android SDK**](#android-sdk)                                                **platform-tools 37.0.0; build-tools 34.0.0/35.0.0; Android 24/34/35**  
 1. [**GoogleTest**](#GoogleTest)                                                 **1.12.1** + **1.10.0** 
-1. [**esp-idf**](#ESP-IDF)                                                       **v5.1** 
-1. [**STM32CubeWB**](#STM32CubeWB)                                               **HAL/CMSIS WB** 
+1. [**esp-idf**](#ESP-IDF)                                                       **v6.1.1** 
+1. [**STM32**](#STM32)                                                           **STM32Cube HAL1 packages** 
 1. [**FatFs**](#FatFs)                                                           **R0.15** 
           
 
@@ -485,11 +485,28 @@ Comments
 
 Espressif provides basic hardware and software resources to help application developers realize their ideas using the ESP32 series hardware. 
 
-Directory        **ESP-IDF**    
-Version          **v5.1**   
-Web              **docs.espressif.com/projects/esp-idf/en/latest/esp32/index.html**    
-Download URL     **github.com/espressif/esp-idf**    
-Comments
+Directory        **esp-idf**    
+Version          **v6.1.1**   
+Web              **docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/index.html**    
+Download URL     **github.com/espressif/esp-idf/releases/download/v6.1.1/esp-idf-v6.1.1.zip**    
+Comments         Complete release used only by `TARGET=ESP32`. The contents of every submodule declared in `.gitmodules` are stored in place, including the prebuilt radio libraries. Git metadata and the upstream `.gitignore` files are omitted, and `version.txt` records the pinned release. The `.gitignore` of this repository keeps every file under `esp-idf`. `INSTALL ESP32` (`Common/Scripts/MicroControler`) downloads this release zip when the folder is missing.
+
+The cross compilers and the ESP-IDF Python environment are host tools and are not stored here. Install them with the GEN installer:
+
+    Common\Scripts\install\install.bat INSTALL ESP_IDF_TOOLCHAIN <absolute_path>
+    Common/Scripts/install/install.bash INSTALL ESP_IDF_TOOLCHAIN <absolute_path>
+
+They are placed under `IDF_TOOLS_PATH` (by default `~/.espressif`).
+
+Expected layout:
+
+    ThirdPartyLibraries/esp-idf/version.txt
+    ThirdPartyLibraries/esp-idf/components
+    ThirdPartyLibraries/esp-idf/components/heap/tlsf
+    ThirdPartyLibraries/esp-idf/components/esp_wifi/lib
+    ThirdPartyLibraries/esp-idf/components/esp_phy/lib
+    ThirdPartyLibraries/esp-idf/tools/idf_tools.py
+    ThirdPartyLibraries/esp-idf/tools/cmake/idf.cmake
 
 
 
@@ -543,27 +560,51 @@ Both installers also support `--sdk-only`, `--ndk-only`, `--force`, and `--help`
 The automated installer is the recommended method for preparing the Android environment. The manual procedures below remain available for reference, troubleshooting, or environments where the scripts cannot be used.
 
 
-### **STM32CubeWB**
+### **STM32**
 
-STM32WB HAL, CMSIS device headers, startup and linker script used only by `TARGET=STM32`. The Arm GNU compiler itself is a host tool and is not stored here.
+STM32 libraries used only by `TARGET=STM32`. GEN reads them from `ThirdPartyLibraries/STM32`. FatFs stays in `ThirdPartyLibraries/FatFs`, because other GEN targets use it too. The Arm GNU compiler itself is a host tool and is not stored here.
 
-Directory        **STM32CubeWB**  
-Version          **cmsis_device_wb / stm32wbxx_hal_driver / CMSIS Core**    
+Directory        **STM32**  
+Version          **STM32Cube HAL1 MCU packages from STMicroelectronics**  
+                 **STM32CubeWB: cmsis_device_wb / stm32wbxx_hal_driver / CMSIS Core / STM32 USB Device Library**  
+                 **STM32CubeF0: STM32F0xx HAL / CMSIS**  
 Web              **github.com/STMicroelectronics**  
-Download URL     **github.com/STMicroelectronics/cmsis_device_wb**  
+Download URL     **github.com/STMicroelectronics/STM32Cube\<series\>**  
+                 **github.com/STMicroelectronics/cmsis_device_wb**  
                  **github.com/STMicroelectronics/stm32wbxx_hal_driver**  
+                 **github.com/STMicroelectronics/STM32CubeF0**  
                  **github.com/ARM-software/CMSIS_5** (`CMSIS/Core/Include`)
 
-Expected layout:
+`STM32CubeWB` is used by NUCLEO-WB55. `STM32CubeF0` is used by STM32F072B-DISCO. `INSTALL GEN` installs `ESP32`, `STM32_F0`, `STM32_F4` and `STM32_WB` by default. The other HAL1 packages are downloaded into the same `STM32` directory by `INSTALL STM32` or by one series selector such as `INSTALL STM32_G0` (`Common/Scripts/MicroControler`). A series without a GEN board compiles that package's HAL and CMSIS. HAL2 packages (`STM32CubeC5`, `STM32CubeG5`, `STM32CubeH7P`) are not part of this set.
 
-    ThirdPartyLibraries/STM32CubeWB/Drivers/STM32WBxx_HAL_Driver
-    ThirdPartyLibraries/STM32CubeWB/Drivers/CMSIS/Include
-    ThirdPartyLibraries/STM32CubeWB/Drivers/CMSIS/Device/ST/STM32WBxx
+HAL1 packages:
+
+    STM32CubeC0 STM32CubeF0 STM32CubeF1 STM32CubeF2 STM32CubeF3 STM32CubeF4 STM32CubeF7
+    STM32CubeG0 STM32CubeG4 STM32CubeH5 STM32CubeH7 STM32CubeH7RS
+    STM32CubeL0 STM32CubeL1 STM32CubeL4 STM32CubeL5 STM32CubeN6
+    STM32CubeU0 STM32CubeU3 STM32CubeU5
+    STM32CubeWB STM32CubeWB0 STM32CubeWBA STM32CubeWL STM32CubeWL3
+
+Expected layout of a downloaded package:
+
+    ThirdPartyLibraries/STM32/STM32CubeG0/Drivers/STM32G0xx_HAL_Driver
+    ThirdPartyLibraries/STM32/STM32CubeG0/Drivers/CMSIS/Include
+    ThirdPartyLibraries/STM32/STM32CubeG0/Drivers/CMSIS/Device/ST/STM32G0xx
+
+`STM32CubeWB` keeps the USB Device Library used by NUCLEO-WB55:
+
+    ThirdPartyLibraries/STM32/STM32CubeWB/Drivers/STM32WBxx_HAL_Driver
+    ThirdPartyLibraries/STM32/STM32CubeWB/Drivers/CMSIS/Include
+    ThirdPartyLibraries/STM32/STM32CubeWB/Drivers/CMSIS/Device/ST/STM32WBxx
+    ThirdPartyLibraries/STM32/STM32CubeWB/Middlewares/ST/STM32_USB_Device_Library
+    ThirdPartyLibraries/STM32/STM32CubeF0/Drivers/STM32F0xx_HAL_Driver
+    ThirdPartyLibraries/STM32/STM32CubeF0/Drivers/CMSIS/Include
+    ThirdPartyLibraries/STM32/STM32CubeF0/Drivers/CMSIS/Device/ST/STM32F0xx
 
 
 ### **FatFs**
 
-Generic FAT filesystem. The library is independent of any GEN platform: ChaN sources, shared `ffconf.h`, and a default `get_fattime()`. A platform that enables `THIRDPARTYLIBRARIES_FATFS_FEATURE` must provide its own `diskio` glue. STM32 currently enables the feature and keeps `diskio_stm32.c` in the NUCLEO-WB55 BSP. SD/SPI disk I/O is wired in a later phase.
+Generic FAT filesystem. The library is independent of any GEN platform: ChaN sources, shared `ffconf.h`, and a default `get_fattime()`. A platform that enables `THIRDPARTYLIBRARIES_FATFS_FEATURE` must provide its own `diskio` glue. STM32 currently enables the feature and keeps `diskio_stm32.c` in the NUCLEO-WB55 BSP. SD/SPI disk I/O is wired in a later phase. ESP32 also enables the feature, with its own `ffconf.h`, `diskio_esp32.c` in the ESP32 DevKitC BSP and the `XESP32_FATSD_SPI` microSD driver.
 
 Directory        **FatFs**  
 Version          **R0.15**    
